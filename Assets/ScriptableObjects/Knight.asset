@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c24a8c2e95e51075a116381f1385202, type: 3}
   m_Name: Knight
   m_EditorClassIdentifier: Assembly-CSharp::BaseCharacterClass
-  characterClass: 1
-  resistance: 0.7
-  strength: 3
+  resistance: 1
+  strength: 2.5
+  splashDamageRange: 0.1

@@ -4,9 +4,13 @@ using Unity.VisualScripting;
 using UnityEngine;
 public class Cursor : MonoBehaviour
 {
-    ISelectable selectedAbleObject;
+    SelectableObject selectedAbleObject;
+    public delegate void GrabDelegate();
     public delegate void SelectDelegate();
+    public delegate void CancelGrabDelegate();
     public event SelectDelegate OnSelect;
+    public event GrabDelegate OnGrab;
+    public event CancelGrabDelegate OnRelease;
     [SerializeField] private float sensitivity = 5f;
     Vector3 MovementDirection = Vector3.zero;
     Vector2 screenBounds;
@@ -20,8 +24,8 @@ public class Cursor : MonoBehaviour
     {
         screenBounds = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, Camera.main.transform.position.z));
         spriteRenderer = GetComponent<SpriteRenderer>();
-        idleCursorSprite = Resources.Load<Sprite>("CursorSprite");
-        selectedCursorSprite = Resources.Load<Sprite>("SelectCursorSprite");
+        idleCursorSprite = Resources.Load<Sprite>("Sprites/CursorSprite");
+        selectedCursorSprite = Resources.Load<Sprite>("Sprites/SelectCursorSprite");
         spriteRenderer.sprite = idleCursorSprite;
     }
     public void MoveCursor(Vector2 direction)
@@ -39,26 +43,30 @@ public class Cursor : MonoBehaviour
             -9);
     }
 
-    public void Select()
+    public void Grab()
     {
         if (timer == 0f)
         {
+            selectedAbleObject?.Select();
+            selectedAbleObject?.Grab();
+            if (selectedAbleObject != null)
+                OnRelease += selectedAbleObject.Release;
             spriteRenderer.sprite = selectedCursorSprite;
             timer = selectTimer;
-            StartCoroutine(SelectCoroutine());
+            StartCoroutine(GrabCoroutine());
         }
         timer = selectTimer;
     }
 
-    IEnumerator SelectCoroutine()
+    IEnumerator GrabCoroutine()
     {
         while (timer > 0f)
         {
             timer = Mathf.Clamp(timer - Time.deltaTime, 0f, selectTimer);
             yield return null;
         }
-
-        selectedAbleObject?.Select();
+        OnRelease?.Invoke();
+        OnRelease = null;
         if (OnSelect == null && selectedAbleObject != null)
             OnSelect += selectedAbleObject.Deselect;
         else if (OnSelect != null)
@@ -70,22 +78,17 @@ public class Cursor : MonoBehaviour
         spriteRenderer.sprite = idleCursorSprite;
     }
 
-    ISelectable selectableTest;
+    SelectableObject selectableTest;
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        selectableTest = collision.GetComponent<ISelectable>();
+        selectableTest = collision.GetComponent<SelectableObject>();
         if (selectableTest != null)
             selectedAbleObject = selectableTest;
     }
-    private void OnTriggerStay2D(Collider2D collision)
-    {
-        selectableTest = collision.GetComponent<ISelectable>();
-        if (selectableTest != null)
-            selectedAbleObject.Hover();
-    }
+    private void OnTriggerStay2D(Collider2D collision) => collision.GetComponent<SelectableObject>()?.Hover();
     private void OnTriggerExit2D(Collider2D collision)
     {
-        selectableTest = collision.GetComponent<ISelectable>();
+        selectableTest = collision.GetComponent<SelectableObject>();
         if (selectableTest == selectedAbleObject)
             selectedAbleObject = null;
     }

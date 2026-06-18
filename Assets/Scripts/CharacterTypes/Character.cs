@@ -1,18 +1,19 @@
 using UnityEngine;
 using System;
-using System.Threading.Tasks;
-using System.Collections.Generic;
-public class Character : MonoBehaviour, ITakeDamage, ITeam
+public class Character : MonoBehaviour, ITeam, IAmCard
 {
     public event Action<GameObject> OnDamageTaken;
     public int TeamID { get; private set; } = 0;
     public int CharacterID { get; private set; } = 0;
-    public float Health { get; protected set; } = 10;
 
     [SerializeField] private BaseCharacterClass characterClass;
     [SerializeField] private CharacterTypeData characterTypeData;
+    [SerializeField] private GameObject hand;
     private IAttack weaponComponent;
     protected ObjectResolver characterResolver;
+
+    public float Resistance => characterClass.Resistance;
+    public float BaseHealt => characterTypeData.BaseHealth;
 
     protected virtual void Awake()
     {
@@ -32,16 +33,6 @@ public class Character : MonoBehaviour, ITakeDamage, ITeam
         weaponComponent = GetComponent<IAttack>();
         if (weaponComponent != null)
             characterResolver.Register(weaponComponent);
-    }
-    public async Task TakeDamage(float damage, GameObject source)
-    {
-        Health -= damage * characterClass.Resistance;
-        OnDamageTaken?.Invoke(source);
-        if (Health <= 0)
-        {
-            // Handle character death logic here
-            Debug.Log($"{gameObject.name} has been defeated by {source.name}!");
-        }
     }
     public bool DeclareTeam(int id, int characterID2)
     {

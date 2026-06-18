@@ -3,16 +3,23 @@ using System.Threading.Tasks;
 using UnityEngine;
 public class GameStateMachine : MonoBehaviour
 {
-    protected ObjectResolver objectResolver;
     protected List<GameObject> gameObjects;
-    protected Vector2 screenBounds;
-    protected void Start()
+    protected ObjectResolver objectResolver;
+
+    public void Initionalize(ObjectResolver objectResolver)
     {
-        screenBounds = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, Camera.main.transform.position.z));
+        this.objectResolver = objectResolver;
         StartState();
     }
+
     protected virtual async Task StartState()
     {
+        await objectResolver.Resolve<LoadScreen>().StartLoadScreen();
         gameObjects = new();
+    }
+    public void SwitchState<State>() where State : GameStateMachine
+    {
+        gameObject.AddComponent<State>();
+        Destroy(this);
     }
 }

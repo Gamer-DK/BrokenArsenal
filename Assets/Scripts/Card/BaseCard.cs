@@ -1,29 +1,32 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
+
 using UnityEngine;
 public class BaseCard : MonoBehaviour
 {
-    [SerializeField] List<GameObject> OtherCardParts;
-    float delay = 0;
-    public void Show()
+    private GameObject collidedObject;
+    public void GetReleased()
     {
-        SwitchActiveState(true);
-        delay = 1f;
-        StartCoroutine(AutoDisable());
-    }
-    IEnumerator AutoDisable()
-    {
-        while (delay > 0)
+        IAmInventory inventoryObject = collidedObject.GetComponent<IAmInventory>();
+        gameObject.transform.parent = null;
+        if (inventoryObject != null)
         {
-            delay -= Time.deltaTime;
-            yield return null;
+            inventoryObject.Add(this);
+            if (inventoryObject is CharacterBuilder)
+            {
+                IDeepCoppy<object>[] deepCoppies = GetComponents<IDeepCoppy<object>>();
+                foreach (IDeepCoppy<object> deepCoppy in deepCoppies)
+                {
+                    IDeepCoppy<object> coppiedComponend = (IDeepCoppy<object>)collidedObject.AddComponent(deepCoppy.GetType());
+                    coppiedComponend.CoppyDataFrom(deepCoppy);
+                }
+            }
+
         }
-        SwitchActiveState(false);
+        else
+            throw new NotImplementedException();
     }
-    void SwitchActiveState(bool activeState)
+    public void OnTriggerEnter2D(Collider2D collision)
     {
-        foreach (GameObject part in OtherCardParts)
-            part.SetActive(!activeState);
-        gameObject.SetActive(activeState);
+        collidedObject = collision.gameObject;
     }
 }

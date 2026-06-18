@@ -4,7 +4,6 @@ public class PlayerMasterController : MonoBehaviour
 {
     Cursor cursor;
     ObjectResolver playerResolver;
-    InputManager inputSystem;
     List<InputManager.RawAxesInput> rawAxesInputFunctions = new();
     List<InputManager.SelectInput> selectInputFunctions = new();
     private void Start()
@@ -13,14 +12,13 @@ public class PlayerMasterController : MonoBehaviour
         if (cursor == null)
             cursor = MakeCursor();
         rawAxesInputFunctions.Add(cursor.MoveCursor);
-        selectInputFunctions.Add(cursor.Select);
+        selectInputFunctions.Add(cursor.Grab);
         playerResolver = new ObjectResolver();
         playerResolver.Register(this);
         GetInputManager(GetComponent<InputManager>());
     }
     private void GetInputManager(InputManager inputManager)
     {
-        inputSystem = inputManager;
         if (inputManager == null)
         {
             Debug.LogWarning("There is no InputManager. The player will not receive input.");
@@ -28,7 +26,7 @@ public class PlayerMasterController : MonoBehaviour
         }
         inputManager.Initionalize(playerResolver);
         inputManager.OnRawAxesInput += cursor.MoveCursor;
-        inputManager.OnSelectInput += cursor.Select;
+        inputManager.OnSelectInput += cursor.Grab;
     }
     private Cursor MakeCursor()
     {
