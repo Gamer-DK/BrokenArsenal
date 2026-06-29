@@ -6,7 +6,7 @@ public class GameStateMachine : MonoBehaviour
     protected List<GameObject> gameObjects;
     protected ObjectResolver objectResolver;
 
-    public void Initionalize(ObjectResolver objectResolver)
+    public virtual void Initionalize(ObjectResolver objectResolver)
     {
         this.objectResolver = objectResolver;
         StartState();

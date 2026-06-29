@@ -1,5 +1,5 @@
 using UnityEngine;
-public abstract class Effect : MonoBehaviour, IDeepCoppy<Effect>, IApplyEffect
+public abstract class Effect : MonoBehaviour, IDeepCoppy<Effect>
 {
     [SerializeField]protected int duration;
 

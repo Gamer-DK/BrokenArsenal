@@ -1,16 +1,27 @@
 using UnityEngine;
 public class RetaliateFireControll : FireControl
 {
-    //ToDO:Make the character not initiate attacks
-    //ToDO:Make the character attack the character that attacked first
     //ToDo:When the character attacks the opponent will never fight back
+    /// <summary>
+    /// Searches all team mates to check if they get attacked
+    /// </summary>
     public override void ChooseTarget()
     {
-        throw new System.NotImplementedException();
+        FireControl[] fireControlls = FindObjectsByType<FireControl>();
+        foreach(FireControl fireControll in fireControlls)
+        {
+            if(fireControll.TeamId == TeamId)
+                fireControll.gameObject.GetComponent<HealthSystem>().OnTakeDamage += ChooseTarget;
+        }
     }
-    public override void ChooseTarget(GameObject attacker)
+    public void ChooseTarget(BaseWeapon attackerWeapon)
     {
-        target = attacker;
+        target = attackerWeapon.gameObject;
         InvokeChosenTarget();
+    }
+
+    public override void CoppyDataFrom(FireControl source)
+    {
+
     }
 }

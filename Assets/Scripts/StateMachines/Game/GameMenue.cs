@@ -14,9 +14,10 @@ public class GameMenue : GameStateMachine
     {
         foreach (string UIElement in UIElements)
         {
-            var element = Instantiate(Resources.Load<GameObject>($"/Prefabs/UI/{UIElement}"));
+            GameObject element = Instantiate(Resources.Load<GameObject>($"/Prefabs/UI/{UIElement}"));
             gameObjects.Add(element);
-            objectResolver.Register(element.GetComponent<IUIElement>());
+            //objectResolver.Register(element.GetComponent<IUIElement>());
+            Debug.LogWarning("Need to add UI element to resolver");
         }
 
     }

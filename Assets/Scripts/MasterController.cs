@@ -9,10 +9,11 @@ public class MasterController : MonoBehaviour
         DeclearScreenInfo();
         InstantiateLoadScreen();
         InstantiateGame();
+        StopLoadScreen();
     }
     private void DeclearScreenInfo()
     {
-        var screenBounds = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, Camera.main.transform.position.z));
+        Vector3 screenBounds = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, Camera.main.transform.position.z));
         ScreenInfo screenInfo = new()
         {
             With = screenBounds.x,
@@ -22,7 +23,7 @@ public class MasterController : MonoBehaviour
     }
     private void InstantiateLoadScreen()
     {
-        var screenObject = new GameObject("LoadScreen");
+        GameObject screenObject = new GameObject("LoadScreen");
         screenObject.transform.localPosition = new Vector3(0, 0, -9);
         objectResolver.Register(screenObject.AddComponent<LoadScreen>());
     }
@@ -30,6 +31,10 @@ public class MasterController : MonoBehaviour
     {
         game = new GameObject("Game");
         game.AddComponent<GameMenue>().Initionalize(objectResolver);
+    }
+    private void StopLoadScreen()
+    {
+        
     }
 
 }

@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-public class StartGame:MonoBehaviour ,IUIElement
+public class StartGame:MonoBehaviour
 {
     private event Action OnStartGame;
     public void Initionalize(ObjectResolver resolver)

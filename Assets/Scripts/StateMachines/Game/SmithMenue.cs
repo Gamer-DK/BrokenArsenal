@@ -23,7 +23,7 @@ public class SmithMenue : GameStateMachine
     {
         foreach (string UIElement in UIElements)
         {
-            var element = Instantiate(Resources.Load<GameObject>($"/Prefabs/UI/{UIElement}"));
+            GameObject element = Instantiate(Resources.Load<GameObject>($"/Prefabs/UI/{UIElement}"));
             gameObjects.Add(element);
             //element.GetComponent<ScrollComponent>().Initionalize(objectResolver.Resolve<ScreenInfo>(), inventoryManager);
         }

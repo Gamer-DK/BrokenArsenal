@@ -1,5 +1,5 @@
 using UnityEngine;
-public class Fist : BaseWeapon
+public class Fist : BaseWeapon, IAmCard
 {
     BaseCharacterClass characterClass;
     CharacterTypeData characterType;
@@ -10,6 +10,7 @@ public class Fist : BaseWeapon
         componentResolver.Register(this);
         characterClass = componentResolver.Resolve<BaseCharacterClass>();
         characterType = componentResolver.Resolve<CharacterTypeData>();
+        damage += characterClass.Strength + characterType.BaseStrength;
     }
     public override void Attack(Character target)
     {
