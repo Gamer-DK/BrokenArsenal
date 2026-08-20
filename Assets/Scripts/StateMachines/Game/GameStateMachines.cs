@@ -14,7 +14,7 @@ public class GameStateMachine : MonoBehaviour
 
     protected virtual async Task StartState()
     {
-        await objectResolver.Resolve<LoadScreen>().StartLoadScreen();
+        //await objectResolver.Resolve<LoadScreen>().StartLoadScreen();
         gameObjects = new();
     }
     public void SwitchState<State>() where State : GameStateMachine

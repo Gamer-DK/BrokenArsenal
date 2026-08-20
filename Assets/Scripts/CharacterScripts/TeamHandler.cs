@@ -2,15 +2,17 @@ using UnityEngine;
 
 public class TeamHandler : MonoBehaviour
 {
-    public int TeamID { get; private set; } = 0;
-    public int CharacterID { get; private set; } = 0;
+    [SerializeField]private int teamID = 0;
+    [SerializeField]private int characterID = 0;
+    public int TeamID => teamID;
+    public int CharacterID => characterID;
     public bool DeclareTeam(int id, int characterID2)
     {
         if (TeamID != 0)
             return false;
 
-        TeamID = id;
-        CharacterID = characterID2;
+        teamID = id;
+        characterID = characterID2;
 
         return true;
     }

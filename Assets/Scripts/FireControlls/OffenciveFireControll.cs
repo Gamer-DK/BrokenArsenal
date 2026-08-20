@@ -1,8 +1,7 @@
 using System;
 using UnityEngine;
-public class OffenciveFireControll : FireControl
+public class OffenciveFireControll : FireControl //Probalby Refactor this Script
 {
-    [SerializeField] private float maxVisualDistance = 20f;
     [SerializeField] private float damageAmplifier = 1f;
     [SerializeField] private float speedAmplifier = 1f;
     public float DamageAmplifier => damageAmplifier;
@@ -13,7 +12,7 @@ public class OffenciveFireControll : FireControl
         OffenciveFireControll sourceData = (OffenciveFireControll)source;
         
         damageAmplifier = sourceData.damageAmplifier;
-        maxVisualDistance = sourceData.maxVisualDistance;
+        maxViewDistance = sourceData.maxViewDistance;
         speedAmplifier = sourceData.speedAmplifier;
     }
     /// <summary>
@@ -22,8 +21,8 @@ public class OffenciveFireControll : FireControl
     public override void ChooseTarget()
     {
         Vector2 origin = transform.position;
-        Vector2 direction = transform.right;
-        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, maxVisualDistance);
+        Vector2 direction = transform.right*-1;
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, maxViewDistance);
         foreach (RaycastHit2D hit in hits)
         {
             if (hit.collider == null)
@@ -32,14 +31,15 @@ public class OffenciveFireControll : FireControl
             GameObject go = hit.collider.gameObject;
             if (go == gameObject)
                 continue;
-
-            if (TargetIsActive(hit.collider) && TargetIsNotTeamMate(go))
+            Character target = go.GetComponent<Character>();
+            if (TargetIsActive(hit.collider) && TargetIsNotTeamMate(target))
             {
-                target = go;
-                return;
+                this.target = target;
+                InvokeChosenTarget();
+                break;
             }
         }
     }
 
-    public override void ChooseTarget(GameObject attacker) { }
+    public override void ChooseTarget(Character attacker) { }
 }

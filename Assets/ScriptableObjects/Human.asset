@@ -15,3 +15,4 @@ MonoBehaviour:
   characterType: 0
   baseStrength: 10
   baseHealth: 100
+  baseResistance: 1

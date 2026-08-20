@@ -1,17 +1,28 @@
 using UnityEngine;
 public class HealthSystem : MonoBehaviour
 {
-    public delegate void TakingDamage(BaseWeapon weapon);
-    public float Health { get; private set; } = 10;
-    public float Resistance { get; private set; }
+    public delegate void TakingDamage(Character attacker, float  damage);
+
+    public delegate void OnDeath();
+    [SerializeField]private float health = 10;
+    [SerializeField]private float resistance = 1;
+
+    public event OnDeath Death;
+    public float Health => health;
+    public float Resistance => resistance;
     public event TakingDamage OnTakeDamage;
 
-    void Awake()
+    public void Initionalize()
     {
-        Character character = GetComponent<Character>();
-        Health = character.BaseHealt;
-        Resistance = character.Resistance;
-        OnTakeDamage += (BaseWeapon weapon) => Health -= weapon.Damage * (Resistance * (gameObject.GetComponent<Poisen>()?.ImuneSystemPercentageReduction ?? 1f));
+        CharacterTypeData character = GetComponent<Character>().CharacterResolver.Resolve<CharacterTypeData>();
+        resistance = character.BaseResistance;
+        health = character.BaseHealth;
+        OnTakeDamage += (attacker, damage) =>
+        {
+            health -= damage * (Resistance /* (gameObject.GetComponent<Poisen>()?.ImuneSystemPercentageReduction ?? 1f)*/);
+            if (Health <= 0)
+                Death?.Invoke();
+        };
     }
-    public void TakeDamage(BaseWeapon weapon) => OnTakeDamage?.Invoke(weapon);
+    public void TakeDamage(Character attacker, float damage) => OnTakeDamage?.Invoke(attacker, damage);
 }

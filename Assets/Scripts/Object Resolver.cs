@@ -34,4 +34,6 @@ public class ObjectResolver
         Debug.LogWarning($"Object of type {type} not found in resolver.");
         return default;
     }
+
+    public bool Check<T>() => _objectCache.ContainsKey(typeof(T));
 }

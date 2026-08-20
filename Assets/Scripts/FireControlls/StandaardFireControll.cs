@@ -3,25 +3,21 @@ using System.Collections;
 using UnityEngine;
 public class StandaardFireControll : FireControl
 {
-    Collider collider;
-    [SerializeField] private float maxVisualDistance;
+    Collider2D collider;
 
     public override void Start()
     {
         base.Start();
-        collider = gameObject.GetComponent<Collider>();
+        collider = gameObject.GetComponent<Collider2D>();
     }
 
-    //ToDo:Make the character attack and move randomly
     public override void ChooseTarget()
     {
         StopCoroutine(SearchTarget());
         StartCoroutine(SearchTarget());
     }
-    public override void ChooseTarget(GameObject attacker)
-    {
-        throw new System.NotImplementedException();
-    }
+
+    public override void ChooseTarget(Character attacker) {}
 
     public override void CoppyDataFrom(FireControl source)
     {
@@ -31,14 +27,13 @@ public class StandaardFireControll : FireControl
     {
         if (collider == null)
         {
-            Debug.LogWarning($"No collider on:{gameObject.name}");
+            Debug.LogError($"No collider on:{gameObject.name}");
             yield break;
         }
-        while (collider.isTrigger)
-        {
+        do {
             Vector2 origin = transform.position;
-            Vector2 direction = transform.right;
-            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, maxVisualDistance);
+            Vector2 direction = transform.right*-1;
+            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, maxViewDistance);
             foreach (RaycastHit2D hit in hits)
             {
                 if (hit.collider == null)
@@ -47,14 +42,17 @@ public class StandaardFireControll : FireControl
                 GameObject go = hit.collider.gameObject;
                 if (go == gameObject)
                     continue;
-
-                if (TargetIsActive(hit.collider) && TargetIsNotTeamMate(go))
+                
+                Character target = go.GetComponent<Character>();
+                bool isVallidTarget = TargetIsActive(hit.collider) && TargetIsNotTeamMate(target);
+                if (isVallidTarget)
                 {
-                    target = go;
-                    yield return null;
+                    this.target = target;
+                    InvokeChosenTarget();
+                    break;
                 }
             }
             yield return null;
-        }
+        } while (collider.isTrigger) ;
     }
 }

@@ -1,10 +1,9 @@
 using UnityEngine;
 public class OpperTunicFireControll : FireControl
 {
-    [SerializeField] private float maxVisualDistance = 20f;
     [SerializeField] private float damageAmplifier = 1f;
     [SerializeField] private float speedAmplifier = 1f;
-    [Range(0, 1)][SerializeField] private float resistanceTreshHold;
+    [Range(0, 1)][SerializeField] private float resistanceThreshold;
     public float DamageAmplifier => damageAmplifier;
     public float SpeedAmplifier => speedAmplifier;
 
@@ -15,7 +14,7 @@ public class OpperTunicFireControll : FireControl
         OpperTunicFireControll sourceData = (OpperTunicFireControll)source;
 
         damageAmplifier = sourceData.damageAmplifier;
-        maxVisualDistance = sourceData.maxVisualDistance;
+        maxViewDistance = sourceData.maxViewDistance;
         speedAmplifier = sourceData.speedAmplifier;
 
         ownWeapon = transform.parent.GetComponentInChildren<BaseWeapon>();
@@ -26,8 +25,8 @@ public class OpperTunicFireControll : FireControl
     public override void ChooseTarget()
     {
         Vector2 origin = transform.position;
-        Vector2 direction = transform.right;
-        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, maxVisualDistance);
+        Vector2 direction = transform.right*-1;
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, maxViewDistance);
         foreach (RaycastHit2D hit in hits)
         {
             if (hit.collider == null)
@@ -36,20 +35,21 @@ public class OpperTunicFireControll : FireControl
             GameObject go = hit.collider.gameObject;
             if (go == gameObject)
                 continue;
-
-            if (!TargetIsNotTeamMate(go)) 
+            Character target =  go.GetComponent<Character>();
+            if (!TargetIsNotTeamMate(target)) 
                 continue;
 
             HealthSystem targetHP = go.GetComponent<HealthSystem>();
-            if (!TargetIsActive(hit.collider) || TargetIsOneHit(targetHP, ownWeapon) || TargetTakesFullDamage(targetHP))
+            if (!TargetIsActive(hit.collider) || TargetIsOneHit(targetHP, ownWeapon) /*|| TargetTakesFullDamage(targetHP)*/)
             {
-                target = go;
-                return;
+                this.target = target;
+                InvokeChosenTarget();
+                break;
             }
 
         }
     }
 
-    private bool TargetTakesFullDamage(HealthSystem targetHP) => targetHP.Resistance < resistanceTreshHold;
-    private bool TargetIsOneHit(HealthSystem targetHP, BaseWeapon weapon) => targetHP.Health < (weapon?.Damage ?? 0) * targetHP.Resistance;
+   // private bool TargetTakesFullDamage(HealthSystem targetHP) => targetHP.Resistance < resistanceThreshold;
+    private bool TargetIsOneHit(HealthSystem targetHP, BaseWeapon weapon) => targetHP.Health < (weapon?.Damage ?? 0);
 }
