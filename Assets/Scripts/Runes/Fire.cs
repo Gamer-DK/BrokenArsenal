@@ -4,7 +4,6 @@ public class Fire : Effect
     [SerializeField] private float MaxDamage = 10;
     [SerializeField] private float persentageDamage = 0.1f;
     private HealthSystem targetHP;
-    private Combat combatState;
     //OpenAI helped me with deepCoppy these Effects
     public override void CoppyDataFrom(Effect otherEffect)
     {
@@ -13,17 +12,14 @@ public class Fire : Effect
         duration = source.duration;
         
         targetHP = gameObject.GetComponent<HealthSystem>();
-        combatState = FindAnyObjectByType<Combat>();
-        combatState.OnStartTurn += ApplyEffect;
+        InitionalizeEffect();
     }
     public override void ApplyEffect()
     {
+        if (targetHP == null)
+            return;
+        
         targetHP.TakeDamage(null,Mathf.Min(targetHP.Health * persentageDamage, MaxDamage));
-        duration--;
-        if (duration < 0)
-        {
-            combatState.OnStartTurn -= ApplyEffect;
-            Destroy(this);
-        }
+        base.ApplyEffect();
     }
 }

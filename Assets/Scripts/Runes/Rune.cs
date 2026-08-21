@@ -16,14 +16,18 @@ public class Rune : MonoBehaviour, IDeepCoppy<Rune>, IAmCard
         color = source.color;
         effect = source.effect;
     }
-    public void Deselect()
-    {
-        throw new NotImplementedException();
-    }
+    // public void Deselect()
+    // {
+    //     throw new NotImplementedException();
+    // }
     public void ApplyEffect(GameObject target)
     {
+        if(this.effect == null)
+        {
+            Debug.LogWarning("No effect on this rune: " + name);
+            return;
+        }
         Effect effect = (Effect)target.AddComponent(this.effect.GetType());
-        effect.CoppyDataFrom(effect);
-
+        effect.CoppyDataFrom(this.effect);
     }
 }

@@ -2,7 +2,26 @@ using UnityEngine;
 public abstract class Effect : MonoBehaviour, IDeepCoppy<Effect>
 {
     [SerializeField]protected int duration;
+    private Combat combatState;
 
-    public abstract void ApplyEffect();
+    public virtual void ApplyEffect()
+    {
+        duration--;
+        if (duration < 0)
+            RemoveCompoment();
+    }
+    
     public abstract void CoppyDataFrom(Effect otherEffect);
+
+    protected void InitionalizeEffect()
+    {
+        combatState = FindAnyObjectByType<Combat>();
+        combatState.OnStartTurn += ApplyEffect;
+    }
+
+    private void RemoveCompoment()
+    {
+        combatState.OnStartTurn -= ApplyEffect;
+        Destroy(this);
+    }
 }

@@ -27,8 +27,6 @@ public class StandardFireControll : FireControl
 
     IEnumerator SearchTarget()
     {
-        print("ChooseTarget StandardFireControll");
-
         if (collider == null)
         {
             Debug.LogError($"No collider on:{gameObject.name}");
@@ -51,7 +49,6 @@ public class StandardFireControll : FireControl
 
                 Character target = go.GetComponent<Character>();
                 bool isVallidTarget = TargetIsActive(hit.collider) && TargetIsNotTeamMate(target);
-                print($"StandardFireControll isVallidTarget: {isVallidTarget}");
                 if (isVallidTarget)
                 {
                     this.target = target;

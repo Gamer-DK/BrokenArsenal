@@ -4,13 +4,14 @@ public abstract class BaseWeapon : MonoBehaviour, IAttack
 {
     // [SerializeField] protected WeaponData weaponInformation;
     [SerializeField] protected GameObject weapon;
-    //[SerializeField] protected Rune rune;
 
     // public float Damage => weaponInformation.Damage;
     // public float AttackRange => weaponInformation.AttackRange;
-    public float Damage => 10;
-    public float AttackRange => 1;
+    protected float damage = .1f;
+    protected float attackRange = 1f;
+    public float Damage => damage;
+    public float AttackRange => attackRange;
 
-    public abstract void Initionalize(ObjectResolver componentResolver/*, Transform hand*/);
+    public abstract void Initionalize(ObjectResolver componentResolver);
     public abstract float Attack();
 }

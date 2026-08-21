@@ -7,16 +7,16 @@ public class Character : MonoBehaviour
 {
     [SerializeField] private BaseCharacterClass characterClass;
     [SerializeField] private CharacterTypeData characterTypeData;
-    [SerializeField] private GameObject hand;
     private BaseWeapon weapon;
-    private ObjectResolver characterResolver = new ObjectResolver();
     private TeamHandler teamHandler;
     private HealthSystem hp;
     private CharacterState characterState = CharacterState.Active;
 
+    public Character Target => target;
     private Character target;
     public ObjectResolver CharacterResolver => characterResolver;
-
+    private ObjectResolver characterResolver = new ObjectResolver();
+    
     private List<SpriteRenderer> bodyParts = new List<SpriteRenderer>();
 
     /// <summary>
@@ -40,8 +40,8 @@ public class Character : MonoBehaviour
 
         if (GetComponent<HealthSystem>() == null)
         {
-            Debug.LogWarning($"Character: {gameObject.name}, has no healthSystem, adding the basic health system");
-            gameObject.AddComponent<HealthSystem>();
+            Debug.LogWarning($"Character: {gameObject.name}, has no healthSystem, adding the basic HitPoints system");
+            gameObject.AddComponent<HP>();
         }
 
         if (GetComponent<Rigidbody2D>() == null)
@@ -61,12 +61,17 @@ public class Character : MonoBehaviour
 
     private void Initionalize(HealthSystem healthSystem)
     {
-        healthSystem.Initionalize();
-        weapon.Initionalize(CharacterResolver /*, hand.transform*/);
+        if(healthSystem != null)
+            healthSystem.Initionalize();
+        
+        if(weapon != null && characterResolver != null)
+            weapon.Initionalize(characterResolver);
     }
 
     private void Register(HealthSystem healthSystem)
     {
+        if (characterResolver == null)
+            return;
         characterResolver.Register(characterClass);
         characterResolver.Register(characterTypeData);
         characterResolver.Register(weapon);
@@ -90,14 +95,11 @@ public class Character : MonoBehaviour
 
     private void GetBodyParts()
     {
-        // const string backArmName = "Back arm";
         Transform body = gameObject.transform.GetChild(0);
         bodyParts.Add(body.GetComponent<SpriteRenderer>());
         for (int childIndex = 0; childIndex < body.childCount; childIndex++)
         {
             GameObject child = body.GetChild(childIndex).gameObject;
-            // if (string.Equals(child.name, backArmName, StringComparison.OrdinalIgnoreCase))
-            //     hand = child;
             
             for (int grandChildIndex = 0; grandChildIndex < child.transform.childCount; grandChildIndex++)
             {
@@ -111,20 +113,26 @@ public class Character : MonoBehaviour
 
     private void SubscribeToEvents(HealthSystem healthSystem)
     {
-        healthSystem.Death += OnDeath;
+        if(healthSystem  != null)
+            healthSystem.Death += OnDeath;
     }
 
     private void PrepareForCombatState()
     {
+        SetInActive();
+        
+        GameResolutionSystem gameResolutionSystem = FindAnyObjectByType<GameResolutionSystem>();
+        if(gameResolutionSystem != null)
+            gameResolutionSystem.AddTeamLid(gameObject, teamHandler.TeamID == 1);
+        
         Combat combatState = FindAnyObjectByType<Combat>();
+        if (combatState == null)
+            return;
+        
         combatState.AddCharacter(this);
         combatState.OnStartTurn += OnStartTurn;
         combatState.OnTick += Tick;
         combatState.OnTurnEnd += SetInActive;
-        SetInActive();
-        
-        GameResolutionSystem gameResolutionSystem = FindAnyObjectByType<GameResolutionSystem>();
-        gameResolutionSystem.AddTeamLid(gameObject, teamHandler.TeamID == 1);
     }
 
     private void Start()
@@ -194,7 +202,7 @@ public class Character : MonoBehaviour
     private void Attack()
     {
         float trueDamage = CalculateDamage(target.CharacterResolver);
-        target.CharacterResolver.Resolve<HealthSystem>().TakeDamage(this, trueDamage);
+        target.CharacterResolver.Resolve<HealthSystem>()?.TakeDamage(this, trueDamage);
     }
 
     public float CalculateDamage(ObjectResolver testResolver)

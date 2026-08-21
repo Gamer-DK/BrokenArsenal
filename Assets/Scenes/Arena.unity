@@ -1762,6 +1762,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1000010854855540, guid: a3c1faf915dc240bca8ed7566d46910c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1483718284}
+    - targetCorrespondingSourceObject: {fileID: 1000010854855540, guid: a3c1faf915dc240bca8ed7566d46910c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1483718287}
+    - targetCorrespondingSourceObject: {fileID: 1000010854855540, guid: a3c1faf915dc240bca8ed7566d46910c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1483718286}
+    - targetCorrespondingSourceObject: {fileID: 1000010854855540, guid: a3c1faf915dc240bca8ed7566d46910c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1483718285}
   m_SourcePrefab: {fileID: 100100000, guid: a3c1faf915dc240bca8ed7566d46910c, type: 3}
 --- !u!4 &1234669600 stripped
 Transform:
@@ -2133,7 +2142,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   characterClass: {fileID: 0}
   characterTypeData: {fileID: 11400000, guid: 221332232fe9e4fb0a6fe7bb1bfbfd9f, type: 2}
-  hand: {fileID: 0}
 --- !u!114 &1483718280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2201,6 +2209,48 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.8}
   m_Size: {x: 0.5, y: 1.8}
   m_Direction: 0
+--- !u!114 &1483718285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1483718276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62df18ae6d6981def832f9d03c036620, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fire
+  duration: 3
+  MaxDamage: 10
+  persentageDamage: 0.1
+--- !u!114 &1483718286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1483718276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b67eb484ec2e185d2bb59484b641b568, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rune
+  rune: {fileID: 0}
+  color: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &1483718287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1483718276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sword
+  weapon: {fileID: 0}
 --- !u!114 &1484824282 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7341388889199670916, guid: 522ad65bb726978ac820a7b058455116, type: 3}
@@ -2585,9 +2635,6 @@ PrefabInstance:
       addedObject: {fileID: 1615024255}
     - targetCorrespondingSourceObject: {fileID: 1000011742669328, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1615024254}
-    - targetCorrespondingSourceObject: {fileID: 1000011742669328, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1615024257}
   m_SourcePrefab: {fileID: 100100000, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
 --- !u!4 &1615024249 stripped
@@ -2609,7 +2656,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   characterClass: {fileID: 1615024252}
   characterTypeData: {fileID: 11400000, guid: 221332232fe9e4fb0a6fe7bb1bfbfd9f, type: 2}
-  hand: {fileID: 1828706635}
 --- !u!114 &1615024252
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2626,20 +2672,6 @@ MonoBehaviour:
   heavyArmorDamageAmplifier: 0
   mediumArmorDamageAmplifier: 0
   fiewDistance: 10
---- !u!114 &1615024254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 116645138}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9d5a3cb8bdf0165792681b9451f845c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
-  health: 10
-  resistance: 0
 --- !u!114 &1615024255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2938,11 +2970,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1828706635 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1000011811995576, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
-  m_PrefabInstance: {fileID: 1615024248}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1830200514
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3090,6 +3117,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1000013034572668, guid: 389c7e1a1dabb4e1e917001420b89c9a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1830200525}
+    - targetCorrespondingSourceObject: {fileID: 1000013034572668, guid: 389c7e1a1dabb4e1e917001420b89c9a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1830200528}
+    - targetCorrespondingSourceObject: {fileID: 1000013034572668, guid: 389c7e1a1dabb4e1e917001420b89c9a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1830200527}
+    - targetCorrespondingSourceObject: {fileID: 1000013034572668, guid: 389c7e1a1dabb4e1e917001420b89c9a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1830200526}
   m_SourcePrefab: {fileID: 100100000, guid: 389c7e1a1dabb4e1e917001420b89c9a, type: 3}
 --- !u!4 &1830200515 stripped
 Transform:
@@ -3110,7 +3146,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   characterClass: {fileID: 0}
   characterTypeData: {fileID: 11400000, guid: 221332232fe9e4fb0a6fe7bb1bfbfd9f, type: 2}
-  hand: {fileID: 0}
 --- !u!114 &1830200519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3190,6 +3225,46 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.8}
   m_Size: {x: 0.5, y: 1.8}
   m_Direction: 0
+--- !u!114 &1830200526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690974332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcca98b87303134c5bf00fc31c0c1701, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stun
+  duration: 2
+--- !u!114 &1830200527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690974332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b67eb484ec2e185d2bb59484b641b568, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rune
+  rune: {fileID: 0}
+  color: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &1830200528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690974332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sword
+  weapon: {fileID: 0}
 --- !u!1 &1849916784
 GameObject:
   m_ObjectHideFlags: 0
@@ -3781,6 +3856,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3238600306270571960, guid: 52b1170b16f5a2ad8a4136d9ec0efda5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6609200640882213019}
+    - targetCorrespondingSourceObject: {fileID: 3238600306270571960, guid: 52b1170b16f5a2ad8a4136d9ec0efda5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6609200640882213024}
+    - targetCorrespondingSourceObject: {fileID: 3238600306270571960, guid: 52b1170b16f5a2ad8a4136d9ec0efda5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6609200640882213023}
+    - targetCorrespondingSourceObject: {fileID: 3238600306270571960, guid: 52b1170b16f5a2ad8a4136d9ec0efda5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6609200640882213022}
+    - targetCorrespondingSourceObject: {fileID: 3238600306270571960, guid: 52b1170b16f5a2ad8a4136d9ec0efda5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6609200640882213028}
   m_SourcePrefab: {fileID: 100100000, guid: 52b1170b16f5a2ad8a4136d9ec0efda5, type: 3}
 --- !u!4 &6609200640882213011 stripped
 Transform:
@@ -3801,7 +3888,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   characterClass: {fileID: 0}
   characterTypeData: {fileID: 11400000, guid: 221332232fe9e4fb0a6fe7bb1bfbfd9f, type: 2}
-  hand: {fileID: 0}
 --- !u!114 &6609200640882213019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3832,6 +3918,62 @@ MonoBehaviour:
   heavyArmorDamageAmplifier: 0
   mediumArmorDamageAmplifier: 0
   fiewDistance: 10
+--- !u!114 &6609200640882213022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804989001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77a44b254496c34c79332b01d3ac8a9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Poisen
+  duration: 5
+  effectivenessPercentage: 0.506
+--- !u!114 &6609200640882213023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804989001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b67eb484ec2e185d2bb59484b641b568, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rune
+  rune: {fileID: 0}
+  color: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &6609200640882213024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804989001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sword
+  weapon: {fileID: 0}
+--- !u!114 &6609200640882213028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804989001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f43966e6bc0744fd8919180c66527c22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shield
+  health: 10
+  resistance: 1
+  shieldAmount: 25
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
