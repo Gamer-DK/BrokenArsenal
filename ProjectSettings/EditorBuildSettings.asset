@@ -14,5 +14,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Smith.unity
     guid: c7a1a6386fdf69a9f9189d251ca8ae44
+  - enabled: 1
+    path: Assets/Scenes/WinScreen.unity
+    guid: 3d6211785c488fe309f010767eb6a7eb
+  - enabled: 1
+    path: Assets/Scenes/LoseScreen.unity
+    guid: bdb76e3d48de09ae28cd00ccf90798fd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
