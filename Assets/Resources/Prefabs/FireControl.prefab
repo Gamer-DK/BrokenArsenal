@@ -206,12 +206,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 963afe64922878ac3b18a432c436d6bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObject
-  OnSelect:
+  onSelect:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1484848371597803903}
         m_TargetAssemblyTypeName: SelectFireControlInteract, Assembly-CSharp
-        m_MethodName: ApplyNewFireControll
+        m_MethodName: ApplyFireControll
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -221,16 +221,16 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  OnDeselect:
+  onDeselect:
     m_PersistentCalls:
       m_Calls: []
-  OnHover:
+  onHover:
     m_PersistentCalls:
       m_Calls: []
-  OnGrab:
+  onGrab:
     m_PersistentCalls:
       m_Calls: []
-  OnRelease:
+  onRelease:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &1469939959535894281
@@ -439,12 +439,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 963afe64922878ac3b18a432c436d6bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObject
-  OnSelect:
+  onSelect:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 628896053692231222}
         m_TargetAssemblyTypeName: SelectFireControlInteract, Assembly-CSharp
-        m_MethodName: ApplyNewFireControll
+        m_MethodName: ApplyFireControll
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -454,16 +454,16 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  OnDeselect:
+  onDeselect:
     m_PersistentCalls:
       m_Calls: []
-  OnHover:
+  onHover:
     m_PersistentCalls:
       m_Calls: []
-  OnGrab:
+  onGrab:
     m_PersistentCalls:
       m_Calls: []
-  OnRelease:
+  onRelease:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &4849726971564270751
@@ -769,7 +769,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OppertunicFireControll
   damageAmplifier: 1
   speedAmplifier: 1
-  resistanceTreshHold: 0
+  resistanceThreshold: 0
 --- !u!50 &7030710906074028137
 Rigidbody2D:
   serializedVersion: 5
@@ -855,12 +855,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 963afe64922878ac3b18a432c436d6bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObject
-  OnSelect:
+  onSelect:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2763001424077971261}
         m_TargetAssemblyTypeName: SelectFireControlInteract, Assembly-CSharp
-        m_MethodName: ApplyNewFireControll
+        m_MethodName: ApplyFireControll
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -870,16 +870,16 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  OnDeselect:
+  onDeselect:
     m_PersistentCalls:
       m_Calls: []
-  OnHover:
+  onHover:
     m_PersistentCalls:
       m_Calls: []
-  OnGrab:
+  onGrab:
     m_PersistentCalls:
       m_Calls: []
-  OnRelease:
+  onRelease:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &6928901418608943553
@@ -1017,12 +1017,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 963afe64922878ac3b18a432c436d6bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObject
-  OnSelect:
+  onSelect:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7341388889199670916}
         m_TargetAssemblyTypeName: SelectFireControlInteract, Assembly-CSharp
-        m_MethodName: ApplyNewFireControll
+        m_MethodName: ApplyFireControll
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1032,16 +1032,16 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  OnDeselect:
+  onDeselect:
     m_PersistentCalls:
       m_Calls: []
-  OnHover:
+  onHover:
     m_PersistentCalls:
       m_Calls: []
-  OnGrab:
+  onGrab:
     m_PersistentCalls:
       m_Calls: []
-  OnRelease:
+  onRelease:
     m_PersistentCalls:
       m_Calls: []
 --- !u!50 &8562732136992123869
@@ -1323,12 +1323,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 963afe64922878ac3b18a432c436d6bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObject
-  OnSelect:
+  onSelect:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7008856949091431161}
         m_TargetAssemblyTypeName: SelectFireControlInteract, Assembly-CSharp
-        m_MethodName: ApplyNewFireControll
+        m_MethodName: ApplyFireControll
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1338,15 +1338,15 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  OnDeselect:
+  onDeselect:
     m_PersistentCalls:
       m_Calls: []
-  OnHover:
+  onHover:
     m_PersistentCalls:
       m_Calls: []
-  OnGrab:
+  onGrab:
     m_PersistentCalls:
       m_Calls: []
-  OnRelease:
+  onRelease:
     m_PersistentCalls:
       m_Calls: []

@@ -12,7 +12,7 @@ public class Cursor : MonoBehaviour
     public event GrabDelegate OnGrab;
     public event CancelGrabDelegate OnRelease;
     [SerializeField] private float sensitivity = 5f;
-    Vector3 MovementDirection = Vector3.zero;
+    Vector3 movementDirection = Vector3.zero;
     Vector2 screenBounds;
     SpriteRenderer spriteRenderer;
     Sprite idleCursorSprite;
@@ -30,9 +30,9 @@ public class Cursor : MonoBehaviour
     }
     public void MoveCursor(Vector2 direction)
     {
-        MovementDirection.x = direction.x;
-        MovementDirection.y = direction.y;
-        transform.position += MovementDirection * Time.deltaTime * sensitivity;
+        movementDirection.x = direction.x;
+        movementDirection.y = direction.y;
+        transform.position += movementDirection * Time.deltaTime * sensitivity;
         KeepPlayerInsideBounds();
     }
     private void KeepPlayerInsideBounds()

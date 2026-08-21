@@ -2,7 +2,7 @@ using UnityEngine;
 public class Stun : Effect
 {
     private Combat combatState;
-    MonoBehaviour attackComponent;
+    MonoBehaviour characterComponent;
     public override void CoppyDataFrom(Effect otherEffect)
     {
         Stun source = (Stun)otherEffect;
@@ -16,12 +16,12 @@ public class Stun : Effect
     //AI heeft op weg geholpen om de script met IAttack component te disablen
     public override void ApplyEffect()
     {
-        attackComponent = gameObject.GetComponent(typeof(IAttack)) as MonoBehaviour;
-        attackComponent.enabled = false;
+        characterComponent = gameObject.GetComponent<Character>();
+        characterComponent.enabled = false;
     }
     public void RemoveEffect()
     {
-        attackComponent.enabled = true;
+        characterComponent.enabled = true;
         duration--;
         if(duration <0)
         {

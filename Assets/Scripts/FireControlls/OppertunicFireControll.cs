@@ -24,6 +24,8 @@ public class OpperTunicFireControll : FireControl
     /// </summary>
     public override void ChooseTarget()
     {
+        print("ChooseTarget OppertunicFireControll");
+
         Vector2 origin = transform.position;
         Vector2 direction = transform.right*-1;
         RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, maxViewDistance);

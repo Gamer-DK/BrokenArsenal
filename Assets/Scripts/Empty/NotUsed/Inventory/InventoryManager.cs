@@ -22,7 +22,7 @@ public class InventoryManager : MonoBehaviour
         inventoryObj = GameObject.CreatePrimitive(PrimitiveType.Quad);
         inventoryObj.transform.position = transform.position;
         // Quad is 1x1 units by default; scale to desired world dimensions
-        inventoryObj.transform.localScale = new Vector3(screenInfo.With, screenInfo.Height/2, 1f);
+        inventoryObj.transform.localScale = new Vector3(screenInfo.Width, screenInfo.Height/2, 1f);
     }
     public void Scroll(int scrollDirection)
     {

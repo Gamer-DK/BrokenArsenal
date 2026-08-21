@@ -1335,9 +1335,73 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onDeselect.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1484824282}
+    - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ApplyNewFireControll
+      objectReference: {fileID: 0}
+    - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onDeselect.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SelectFireControlInteract, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4849726971564270751, guid: 522ad65bb726978ac820a7b058455116, type: 3}
       propertyPath: m_Name
       value: FireControl (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1258583323}
+    - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ApplyNewFireControll
+      objectReference: {fileID: 0}
+    - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SelectFireControlInteract, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3490742509537230834, guid: 522ad65bb726978ac820a7b058455116, type: 3}
@@ -1372,10 +1436,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObject
   onSelect:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 999346351}
+        m_TargetAssemblyTypeName: FireControlInteract, Assembly-CSharp
+        m_MethodName: ActivateFireControllMenue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onDeselect:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 999346351}
+        m_TargetAssemblyTypeName: FireControlInteract, Assembly-CSharp
+        m_MethodName: CloseFireControllMenue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onHover:
     m_PersistentCalls:
       m_Calls: []
@@ -1385,6 +1473,17 @@ MonoBehaviour:
   onRelease:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &999346351 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2707449950554020686, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+  m_PrefabInstance: {fileID: 999346342}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999346349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54660b0eb691e48f7914fbde06fc7da4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireControlInteract
 --- !u!1001 &1030422129
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1482,10 +1581,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObject
   onSelect:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1030422138}
+        m_TargetAssemblyTypeName: FireControlInteract, Assembly-CSharp
+        m_MethodName: ActivateFireControllMenue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onDeselect:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1030422138}
+        m_TargetAssemblyTypeName: FireControlInteract, Assembly-CSharp
+        m_MethodName: CloseFireControllMenue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onHover:
     m_PersistentCalls:
       m_Calls: []
@@ -1495,6 +1618,17 @@ MonoBehaviour:
   onRelease:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1030422138 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2707449950554020686, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+  m_PrefabInstance: {fileID: 1030422129}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030422136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54660b0eb691e48f7914fbde06fc7da4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireControlInteract
 --- !u!1001 &1234669599
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1597,6 +1731,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4000010464396976, guid: a3c1faf915dc240bca8ed7566d46910c, type: 3}
   m_PrefabInstance: {fileID: 1234669599}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1258583323 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2763001424077971261, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+  m_PrefabInstance: {fileID: 999346342}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 883f1636809e5c2bb9f41226838daf0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectFireControlInteract
 --- !u!1 &1259527889
 GameObject:
   m_ObjectHideFlags: 0
@@ -2019,6 +2164,17 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.8}
   m_Size: {x: 0.5, y: 1.8}
   m_Direction: 0
+--- !u!114 &1484824282 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7341388889199670916, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+  m_PrefabInstance: {fileID: 999346342}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 883f1636809e5c2bb9f41226838daf0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectFireControlInteract
 --- !u!1 &1547021653
 GameObject:
   m_ObjectHideFlags: 0
@@ -2661,10 +2817,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObject
   onSelect:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1732625621}
+        m_TargetAssemblyTypeName: FireControlInteract, Assembly-CSharp
+        m_MethodName: ActivateFireControllMenue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onDeselect:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1732625621}
+        m_TargetAssemblyTypeName: FireControlInteract, Assembly-CSharp
+        m_MethodName: CloseFireControllMenue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onHover:
     m_PersistentCalls:
       m_Calls: []
@@ -2674,6 +2854,17 @@ MonoBehaviour:
   onRelease:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1732625621 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2707449950554020686, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+  m_PrefabInstance: {fileID: 1732625612}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732625619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54660b0eb691e48f7914fbde06fc7da4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireControlInteract
 --- !u!1 &1804282340
 GameObject:
   m_ObjectHideFlags: 0
@@ -3354,10 +3545,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObject
   onSelect:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2067635528}
+        m_TargetAssemblyTypeName: FireControlInteract, Assembly-CSharp
+        m_MethodName: ActivateFireControllMenue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onDeselect:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2067635528}
+        m_TargetAssemblyTypeName: FireControlInteract, Assembly-CSharp
+        m_MethodName: CloseFireControllMenue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onHover:
     m_PersistentCalls:
       m_Calls: []
@@ -3367,6 +3582,17 @@ MonoBehaviour:
   onRelease:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2067635528 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2707449950554020686, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+  m_PrefabInstance: {fileID: 2067635520}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 602332734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54660b0eb691e48f7914fbde06fc7da4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireControlInteract
 --- !u!1001 &947809328912259890
 PrefabInstance:
   m_ObjectHideFlags: 0

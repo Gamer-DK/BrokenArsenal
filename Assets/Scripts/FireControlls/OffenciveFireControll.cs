@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 public class OffenciveFireControll : FireControl //Probalby Refactor this Script
 {
@@ -20,6 +19,8 @@ public class OffenciveFireControll : FireControl //Probalby Refactor this Script
     /// </summary>
     public override void ChooseTarget()
     {
+        print("ChooseTarget OffenciveFireControll");
+
         Vector2 origin = transform.position;
         Vector2 direction = transform.right*-1;
         RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, maxViewDistance);
@@ -31,8 +32,10 @@ public class OffenciveFireControll : FireControl //Probalby Refactor this Script
             GameObject go = hit.collider.gameObject;
             if (go == gameObject)
                 continue;
+                
             Character target = go.GetComponent<Character>();
-            if (TargetIsActive(hit.collider) && TargetIsNotTeamMate(target))
+            bool isVallidTarget = TargetIsActive(hit.collider) && TargetIsNotTeamMate(target);
+            if (isVallidTarget)
             {
                 this.target = target;
                 InvokeChosenTarget();
@@ -40,6 +43,4 @@ public class OffenciveFireControll : FireControl //Probalby Refactor this Script
             }
         }
     }
-
-    public override void ChooseTarget(Character attacker) { }
 }

@@ -7,15 +7,17 @@ public class RetaliateFireControll : FireControl
     /// </summary>
     public override void ChooseTarget()
     {
+        print("ChooseTarget RetaliateFireControll");
+
         FireControl[] fireControlls = FindObjectsByType<FireControl>();
         foreach (FireControl fireControll in fireControlls)
         {
             if (fireControll.TeamId == TeamId)
-                fireControll.gameObject.GetComponent<HealthSystem>().OnTakeDamage += ChooseTarget;
+                fireControll.gameObject.GetComponent<HealthSystem>().OnTakeDamage += HandleDamageTaken;
         }
     }
 
-    public void ChooseTarget(Character target, float amplifier)
+    public void HandleDamageTaken(Character target, float amplifier)
     {
         this.target = target;
         InvokeChosenTarget();
@@ -23,5 +25,8 @@ public class RetaliateFireControll : FireControl
 
     public override void CoppyDataFrom(FireControl source)
     {
+        RetaliateFireControll sourceData = (RetaliateFireControll)source;
+        
+        maxViewDistance = sourceData.maxViewDistance;
     }
 }

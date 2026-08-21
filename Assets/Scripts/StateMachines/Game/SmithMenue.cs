@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 public class SmithMenue : GameStateMachine
 {
-    string[] UIElements = new string[] { "UpButton", "DownButton" };
+    /*string[] UIElements = new string[] { "UpButton", "DownButton" };
     InventoryManager inventoryManager;
     protected override async Task StartState()
     {
@@ -27,6 +27,6 @@ public class SmithMenue : GameStateMachine
             gameObjects.Add(element);
             //element.GetComponent<ScrollComponent>().Initionalize(objectResolver.Resolve<ScreenInfo>(), inventoryManager);
         }
-    }
+    }*/
 
 }

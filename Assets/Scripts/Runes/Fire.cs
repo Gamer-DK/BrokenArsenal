@@ -1,24 +1,24 @@
 using UnityEngine;
 public class Fire : Effect
 {
-    [SerializeField] private float damage;
-    private HealthSystem target;
+    [SerializeField] private float MaxDamage = 10;
+    [SerializeField] private float persentageDamage = 0.1f;
+    private HealthSystem targetHP;
     private Combat combatState;
     //OpenAI helped me with deepCoppy these Effects
     public override void CoppyDataFrom(Effect otherEffect)
     {
         Fire source = (Fire)otherEffect;
-        damage = source.damage;
+        MaxDamage = source.MaxDamage;
         duration = source.duration;
         
-        target = gameObject.GetComponent<HealthSystem>();
+        targetHP = gameObject.GetComponent<HealthSystem>();
         combatState = FindAnyObjectByType<Combat>();
         combatState.OnStartTurn += ApplyEffect;
     }
     public override void ApplyEffect()
     {
-        //target.TakeDamage(damage);
-        Debug.LogWarning("Fire can't do damage");
+        targetHP.TakeDamage(null,Mathf.Min(targetHP.Health * persentageDamage, MaxDamage));
         duration--;
         if (duration < 0)
         {

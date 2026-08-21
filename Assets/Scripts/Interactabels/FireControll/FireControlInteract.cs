@@ -17,18 +17,22 @@ public class FireControlInteract : MonoBehaviour
             SelectFireControlInteract fireControlInteract = obj.GetComponent<SelectFireControlInteract>();
             fireControlInteract.Initionalize(character);
             
-            if(fireControlInteract.FireControl.GetType() == typeof(StandaardFireControll))
-                fireControlInteract.ApplyNewFireControll();
+            if(fireControlInteract.FireControl.GetType() == typeof(StandardFireControll))
+                fireControlInteract.ApplyFireControll();
         }
+
+        FireControl[] fireControls = GetComponentsInChildren<FireControl>();
+        foreach (FireControl fireControlComponent in fireControls)
+            fireControlObjects.Add(fireControlComponent.gameObject);
     }
-    // public void ActivateFireControllMenue()
-    // {
-    //     foreach (GameObject obj in fireControlObjects)
-    //         obj.SetActive(true);
-    // }
-    // public void CloseFireControllMenue()
-    // {
-    //     foreach (GameObject obj in fireControlObjects)
-    //         obj.SetActive(false);
-    // }
+    public void ActivateFireControllMenue()
+    {
+        foreach (GameObject obj in fireControlObjects)
+            obj.SetActive(true);
+    }
+    public void CloseFireControllMenue()
+    {
+        foreach (GameObject obj in fireControlObjects)
+            obj.SetActive(false);
+    }
 }

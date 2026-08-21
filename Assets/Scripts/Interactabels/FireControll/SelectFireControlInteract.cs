@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 public class SelectFireControlInteract : MonoBehaviour
 {
@@ -5,9 +6,19 @@ public class SelectFireControlInteract : MonoBehaviour
     public FireControl FireControl => fireControl;
     Character character;
     FireControl currentFireControl;
-    public void Initionalize(Character character) => this.character = character;
+    private Combat combatSystem;
 
-    public void ApplyNewFireControll()
+    public void Initionalize(Character character)
+    {
+        this.character = character;
+        combatSystem = FindAnyObjectByType<Combat>();
+    }
+
+    public void ApplyFireControll() => ReplaceFireControl(fireControl.GetType());
+
+    public void ApplyNewFireControll<TFireControl>() where TFireControl : FireControl => ReplaceFireControl(typeof(TFireControl));
+
+    private void ReplaceFireControl(Type newFireControl)
     {
         currentFireControl = character.gameObject.GetComponent<FireControl>();
 
@@ -15,17 +26,14 @@ public class SelectFireControlInteract : MonoBehaviour
             Debug.LogWarning($"No existing FireControl found on {character.name}, adding new one.");
         else
         {
+            combatSystem.OnStartTurn -= currentFireControl.ChooseTarget;
             character.CharacterResolver.Unregister<FireControl>();
             Destroy(currentFireControl);
         }
-        currentFireControl = character.gameObject.AddComponent(fireControl.GetType()) as FireControl;
+        currentFireControl = character.gameObject.AddComponent(newFireControl) as FireControl;
 
         character.CharacterResolver.Register(currentFireControl);
-
-        // Debug.Log(
-        //     $"Added FireControl: {fireControl.GetType()}, "+
-        //     $"Registered FireControl: {currentFireControl}, " +
-        //     $"resolver result: {character.CharacterResolver.Resolve<FireControl>()}"
-        // );
+        if (currentFireControl != null) 
+            combatSystem.OnStartTurn += currentFireControl.ChooseTarget;
     }
 }

@@ -16,7 +16,7 @@ public class MasterController : MonoBehaviour
         Vector3 screenBounds = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, Camera.main.transform.position.z));
         ScreenInfo screenInfo = new()
         {
-            With = screenBounds.x,
+            Width = screenBounds.x,
             Height = screenBounds.y
         };
         objectResolver.Register(screenInfo);

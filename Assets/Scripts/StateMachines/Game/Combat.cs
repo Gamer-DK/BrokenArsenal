@@ -23,7 +23,6 @@ public class Combat : GameStateMachine
     private void Start()
     {
         OnTurnEnd?.Invoke();
-        OnStartTurn += CharactersChoseTarget;
         // OnStartTurn += () => SwitchFireControllActiveState(false);
         OnStartTurn += () => StartCoroutine(TickUpdate());
         //OnStartTurn += () => StartCoroutine(SoftLockCheck());
@@ -43,11 +42,6 @@ public class Combat : GameStateMachine
     {
         if (characters.ContainsKey(character))
             characters.Remove(character);
-    }
-    private void CharactersChoseTarget()
-    {
-        foreach (KeyValuePair<Character, ObjectResolver> character in characters)
-            character.Value.Resolve<FireControl>()?.ChooseTarget();
     }
     private void ResetCharacterPositions()
     {
@@ -104,23 +98,11 @@ public class Combat : GameStateMachine
                 toChange.Add(character);
         }
 
+        //For every character that needs to change the fire controll grab the SelectFireControllInteract and apply a new fireControll.
         foreach (var character in toChange)
-            AddNewFireControll<OffenciveFireControll>(character);
+            character.Key.gameObject.transform.parent.GetComponentInChildren<SelectFireControlInteract>().ApplyNewFireControll<OffenciveFireControll>();
         
         return toChange.Count == 0;
-    }
-
-    private void AddNewFireControll<T>(KeyValuePair<Character, ObjectResolver> character) where T : FireControl
-    {
-        FireControl oldFireControl = character.Key.GetComponent<FireControl>();
-        character.Value.Unregister<FireControl>();
-
-        if (oldFireControl != null)
-            Destroy(oldFireControl);
-
-        FireControl newFireControl = character.Key.gameObject.AddComponent<T>();
-        character.Value.Register(newFireControl);
-        newFireControl.ChooseTarget();
     }
     
     IEnumerator TickUpdate()

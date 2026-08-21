@@ -111,7 +111,6 @@ public class Character : MonoBehaviour
 
     private void SubscribeToEvents(HealthSystem healthSystem)
     {
-        transform.parent.GetComponentInChildren<FireControl>().ChosenTarget += SetTarget;
         healthSystem.Death += OnDeath;
     }
 
@@ -153,12 +152,14 @@ public class Character : MonoBehaviour
         foreach (SpriteRenderer bodyPartRender in bodyParts)
             bodyPartRender.color = Color.darkRed;
         transform.parent.gameObject.SetActive(false);
-        
+
+        FireControl fireControl = GetComponent<FireControl>();
         Combat combatState = FindAnyObjectByType<Combat>();
         combatState.RemoveCharacter(this);
         combatState.OnStartTurn -= OnStartTurn;
         combatState.OnTick -= Tick;
         combatState.OnTurnEnd -= SetInActive;
+        combatState.OnStartTurn -= fireControl.ChooseTarget;
         
         GameResolutionSystem gameResolutionSystem = FindAnyObjectByType<GameResolutionSystem>();
         gameResolutionSystem.RemoveTeamLid(gameObject, teamHandler.TeamID == 1);
@@ -202,7 +203,7 @@ public class Character : MonoBehaviour
         return damage;
     }
 
-    protected void SetTarget(Character target)
+    public void SetTarget(Character target)
     {
         if (target == null)
             return;

@@ -30,7 +30,6 @@ public class PlayerMasterController : MonoBehaviour
     }
     private Cursor MakeCursor()
     {
-        Debug.Log("No Cursor found in scene. Creating new Cursor.");
         GameObject cursorObj = new GameObject("Cursor");
         cursorObj.AddComponent<SpriteRenderer>();
         cursorObj.AddComponent<Cursor>();
