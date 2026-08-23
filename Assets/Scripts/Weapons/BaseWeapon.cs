@@ -1,6 +1,6 @@
-using UnityEngine;
+/*using UnityEngine;
 [System.Serializable]
-public abstract class BaseWeapon : MonoBehaviour, IAttack
+public abstract class BaseWeapon : MonoBehaviour, IWeapon
 {
     // [SerializeField] protected WeaponData weaponInformation;
     [SerializeField] protected GameObject weapon;
@@ -14,4 +14,4 @@ public abstract class BaseWeapon : MonoBehaviour, IAttack
 
     public abstract void Initionalize(ObjectResolver componentResolver);
     public abstract float Attack();
-}
+}*/

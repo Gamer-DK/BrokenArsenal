@@ -6,12 +6,12 @@ namespace DataBases
 {
     public class WeaponDataBase : MonoBehaviour
     {
-        [SerializeField] private List<DataBaseKeyValuePair<BaseWeapon, WeaponData>> serializedDictionary;
+        [SerializeField] private List<DataBaseKeyValuePair<IWeapon, WeaponData>> serializedDictionary;
 
         private DataBase<Type, WeaponData> weaponDataBase = new DataBase<Type, WeaponData>();
         private void Awake()
         {
-            foreach (DataBaseKeyValuePair<BaseWeapon, WeaponData> keyValuePair in serializedDictionary)
+            foreach (DataBaseKeyValuePair<IWeapon, WeaponData> keyValuePair in serializedDictionary)
             {
                 if (keyValuePair.Key == null)
                 {
@@ -26,7 +26,7 @@ namespace DataBases
                 weaponDataBase.Register(keyValuePair.Key.GetType(), keyValuePair.Value);
             }
         }
-        public void Register(BaseWeapon keyType, WeaponData valueType) => weaponDataBase.Register(keyType.GetType(), valueType);
+        public void Register(IWeapon keyType, WeaponData valueType) => weaponDataBase.Register(keyType.GetType(), valueType);
         public WeaponData Resolve<TKey>() where TKey : Type => weaponDataBase.Resolve<TKey>();
     }
 }

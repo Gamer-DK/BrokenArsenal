@@ -7,7 +7,7 @@ public class Character : MonoBehaviour
 {
     [SerializeField] private BaseCharacterClass characterClass;
     [SerializeField] private CharacterTypeData characterTypeData;
-    private BaseWeapon weapon;
+    private IWeapon weapon;
     private TeamHandler teamHandler;
     private HealthSystem hp;
     private CharacterState characterState = CharacterState.Active;
@@ -31,7 +31,7 @@ public class Character : MonoBehaviour
             Debug.LogWarning($"No collider on {gameObject.name} adding a basic collider");
         }
 
-        weapon = GetComponent<BaseWeapon>();
+        weapon = GetComponent<IWeapon>();
         if (weapon == null)
         {
             Debug.LogWarning($"Character: {gameObject.name}, has no weapon, adding a fist");

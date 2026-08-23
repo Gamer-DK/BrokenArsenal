@@ -11,7 +11,7 @@ public class Stun : Effect
         InitionalizeEffect();
     }
     
-    //AI heeft op weg geholpen om de script met IAttack component te disablen
+    //AI heeft op weg geholpen om de script met IWeapon component te disablen
     public override void ApplyEffect()
     {
         if(characterComponent != null)

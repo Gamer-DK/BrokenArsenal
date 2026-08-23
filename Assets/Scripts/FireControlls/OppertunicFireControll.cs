@@ -7,7 +7,7 @@ public class OpperTunicFireControll : FireControl
     public float DamageAmplifier => damageAmplifier;
     public float SpeedAmplifier => speedAmplifier;
 
-    private BaseWeapon ownWeapon;
+    private IWeapon ownWeapon;
 
     public override void CoppyDataFrom(FireControl source)
     {
@@ -17,7 +17,7 @@ public class OpperTunicFireControll : FireControl
         maxViewDistance = sourceData.maxViewDistance;
         speedAmplifier = sourceData.speedAmplifier;
 
-        ownWeapon = transform.parent.GetComponentInChildren<BaseWeapon>();
+        ownWeapon = transform.parent.GetComponentInChildren<IWeapon>();
     }
     /// <summary>
     /// Chose the first enemy he sees that can't fight back or takes more damage
@@ -53,5 +53,5 @@ public class OpperTunicFireControll : FireControl
     }
 
    // private bool TargetTakesFullDamage(HealthSystem targetHP) => targetHP.Resistance < resistanceThreshold;
-    private bool TargetIsOneHit(HealthSystem targetHP, BaseWeapon weapon) => targetHP.Health < (weapon?.Damage ?? 0);
+    private bool TargetIsOneHit(HealthSystem targetHP, IWeapon weapon) => targetHP.Health < (weapon?.Damage ?? 0);
 }
