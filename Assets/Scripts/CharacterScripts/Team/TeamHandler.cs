@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class TeamHandler : MonoBehaviour
 {
-    [SerializeField]private int teamID = 0;
+    [SerializeField]private TeamID teamID = 0;
     [SerializeField]private int characterID = 0;
-    public int TeamID => teamID;
+    public TeamID TeamID => teamID;
     public int CharacterID => characterID;
-    public bool DeclareTeam(int id, int characterID2)
+    public bool DeclareTeam(TeamID id, int characterID2)
     {
         if (TeamID != 0)
             return false;

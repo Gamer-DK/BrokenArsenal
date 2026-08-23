@@ -2,15 +2,11 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class BaseInput : MonoBehaviour
+public class BaseInput : MonoBehaviour, IInput
 {
     protected KeyCode selectKey = KeyCode.Return;
-    protected Vector2 rawAxesInputValue;
-
-    public virtual void Initialize(ObjectResolver resolver/*, List<RawAxesInput> rawAxesInputFunctions, List<SelectInput> selectInputFunctions*/)
-    {
-        rawAxesInputValue = Vector2.zero;
-    }
+    protected Vector2 rawAxesInputValue = Vector2.zero;
+    
     public virtual Vector2 GetRawAxes()
     {
         rawAxesInputValue.x = Input.GetAxisRaw("Horizontal");

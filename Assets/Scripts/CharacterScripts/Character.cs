@@ -55,7 +55,7 @@ public class Character : MonoBehaviour
         {
             Debug.LogWarning($"Character: {gameObject.name}, has no TeamHandler, adding and asinging a random team");
             teamHandler = gameObject.AddComponent<TeamHandler>();
-            teamHandler.DeclareTeam(Random.Range(0, 10), Random.Range(0, 10));
+            teamHandler.DeclareTeam(TeamID.None, Random.Range(0, 10));
         }
     }
 
@@ -123,7 +123,7 @@ public class Character : MonoBehaviour
         
         GameResolutionSystem gameResolutionSystem = FindAnyObjectByType<GameResolutionSystem>();
         if(gameResolutionSystem != null)
-            gameResolutionSystem.AddTeamLid(gameObject, teamHandler.TeamID == 1);
+            gameResolutionSystem.AddTeamLid(gameObject, teamHandler.TeamID == TeamID.Player);
         
         Combat combatState = FindAnyObjectByType<Combat>();
         if (combatState == null)
@@ -167,10 +167,11 @@ public class Character : MonoBehaviour
         combatState.OnStartTurn -= OnStartTurn;
         combatState.OnTick -= Tick;
         combatState.OnTurnEnd -= SetInActive;
-        combatState.OnStartTurn -= fireControl.ChooseTarget;
+        if(fireControl != null)
+            combatState.OnStartTurn -= fireControl.ChooseTarget;
         
         GameResolutionSystem gameResolutionSystem = FindAnyObjectByType<GameResolutionSystem>();
-        gameResolutionSystem.RemoveTeamLid(gameObject, teamHandler.TeamID == 1);
+        gameResolutionSystem.RemoveTeamLid(gameObject, teamHandler.TeamID == TeamID.Player);
     }
 
     public void SetInActive()
@@ -185,14 +186,7 @@ public class Character : MonoBehaviour
     {
         if (target == null)
             return;
-        // print($"{name} line from {transform.position} to {target.transform.position}");
-        // Debug.DrawLine(
-        //     transform.position,
-        //     target.transform.position,
-        //     Color.red,
-        //     5f,
-        //     false
-        // );
+        
         if (characterState != CharacterState.Active)
             return;
         Attack();
@@ -219,7 +213,7 @@ public class Character : MonoBehaviour
             this.target = target;
     }
 
-    public bool IsTeamMate(int teamId) => teamHandler.TeamID == teamId;
+    public bool IsTeamMate(TeamID teamId) => teamHandler.TeamID == teamId;
 
     public bool CanDoAction()
     {

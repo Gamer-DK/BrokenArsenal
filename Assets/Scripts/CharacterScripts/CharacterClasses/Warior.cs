@@ -1,6 +1,6 @@
 using UnityEngine;
 using System;
-public class Warior : BaseCharacterClass
+public class Warior : BaseCharacterClass, IMediumArmor
 { 
     public override float Attack(BaseCharacterClass target)
     {
@@ -16,7 +16,7 @@ public class Warior : BaseCharacterClass
             case IMediumArmor:
                 return  mediumArmorDamageAmplifier;
             default:
-                Debug.LogWarning($"No BaseCharacterClass gevonden on {target.gameObject.name}");
+                Debug.LogWarning($"No BaseCharacterClass found on {target.gameObject.name}");
                 return 0f;
         }
     }

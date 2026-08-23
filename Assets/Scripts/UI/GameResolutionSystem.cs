@@ -15,7 +15,7 @@ public class GameResolutionSystem:MonoBehaviour
     private List<GameObject> enemyTeam = new List<GameObject>();
     
     
-    private void Start()
+    private void Awake()
     {
         progresionSlider = GetComponentInChildren<Slider>();
         progresionText = GetComponentInChildren<TMP_Text>();
@@ -35,6 +35,7 @@ public class GameResolutionSystem:MonoBehaviour
         // float playerTeamWeightPercentage = playerTeam.Count / (playerTeam.Count + enemyTeam.Count);
         progresionSlider.value = playerTeamWeightPercentage;
     }
+
     private void UpdateProgresionText() => progresionText.text = $"{playerTeam.Count} v/s {enemyTeam.Count}";
 
     private void WinCheck()

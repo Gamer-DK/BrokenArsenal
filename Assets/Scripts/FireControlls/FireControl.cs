@@ -7,14 +7,14 @@ public abstract class FireControl : MonoBehaviour, IDeepCoppy<FireControl>
 
     protected Character character;
     protected Character target;
-    public int TeamId {get; private set;}
+    public TeamID TeamId {get; private set;}
     public virtual void Start()
     {
         character = GetComponent<Character>();
         if (character == null)
             return;
         ChosenTarget += character.SetTarget;
-        TeamId = GetComponent<TeamHandler>()?.TeamID ?? -1;
+        TeamId = GetComponent<TeamHandler>()?.TeamID ?? TeamID.None;
         maxViewDistance = GetComponent<BaseCharacterClass>().FiewDistance;
     }
     protected void InvokeChosenTarget() => ChosenTarget?.Invoke(target);

@@ -5,9 +5,7 @@ using UnityEngine.InputSystem;
 public class InputManager : MonoBehaviour
 {
     GameObject player;
-    BaseInput input;
-    public bool IsKeyboardConnected { get; private set; }
-    public bool IsControllerConnected { get; private set; }
+    IInput input;
     public delegate void RawAxesInput(Vector2 input);
     public delegate void SelectInput();
     public event RawAxesInput OnRawAxesInput;
@@ -32,19 +30,20 @@ public class InputManager : MonoBehaviour
     private void UpdateInputSystem()
     {
         if(Gamepad.current != null || Gamepad.all.Count > 0)//Forgot how to check if keyboard or gamepad is found
-            AddNewInputComponent<ControllerInput>();
+            AddNewInputComponent(typeof(ControllerInput));
         else if(Keyboard.current != null)
-            AddNewInputComponent<KeyboardInput>();
+            AddNewInputComponent(typeof(KeyboardInput));
         else
-            AddNewInputComponent<BaseInput>();
+            AddNewInputComponent(typeof(BaseInput));
     }
     /// <summary>
     /// replaces the BaseInput on the player GameObject. As long the type is or is inherreted from BaseInput.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    private void AddNewInputComponent<T> () where T:BaseInput 
+    private void AddNewInputComponent(Type inputType)
     {
-        Destroy(input);
-        input = player.AddComponent<T>();
+        if (input != null)
+            Destroy(input as UnityEngine.Object);
+
+        input = player.AddComponent(inputType) as IInput;
     }
 }

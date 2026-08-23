@@ -7,8 +7,6 @@ public class RetaliateFireControll : FireControl
     /// </summary>
     public override void ChooseTarget()
     {
-        print("ChooseTarget RetaliateFireControll");
-
         FireControl[] fireControlls = FindObjectsByType<FireControl>();
         foreach (FireControl fireControll in fireControlls)
         {
