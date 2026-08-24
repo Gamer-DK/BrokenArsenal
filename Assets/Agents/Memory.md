@@ -2,6 +2,10 @@
 
 ## Session summary
 
+- Created `ReflectieVerslag.docx` as a reflection-report template based on the manual's reflection requirements: at least five feedback points, product reflection, process reflection, improvement proposals, and rubric follow-up.
+- Rechecked the current clean-code changes. Target null checks were added to the standard/offensive/opportunistic fire controls, effect initialization now guards a missing combat state, input device detection was tightened, and `RetaliateFireControll` now has a removal method. `Character` still combines several responsibilities, and the retaliation event lifecycle is not yet wired to call the new removal method.
+- Keep `Character` and `RetaliateFireControll` as explicit reflection topics because they remain difficult and incomplete.
+
 - Removed the extra `ChooseTarget(Character)` overload from the `FireControl` hierarchy and renamed the retaliation damage handler to avoid UnityEvent reflection ambiguity in the Inspector.
 - Checked the `Arena` scene wiring: `GameResolutionSystem` is serialized into the win bar, `OnPlayerWin` loads scene index `3`, `OnEnemyWin` loads scene index `4`, and the current team mapping in the scene uses `teamID: 1` for the player side and `teamID: 0` for the enemy side.
 - Confirmed `WinScreen.unity` and `LoseScreen.unity` both route their main button through `SwitchScene.GoToScene(int)`.

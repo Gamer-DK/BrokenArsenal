@@ -6,12 +6,12 @@ namespace DataBases
 {
     public class WeaponDataBase : MonoBehaviour
     {
-        [SerializeField] private List<DataBaseKeyValuePair<IWeapon, WeaponData>> serializedDictionary;
+        [SerializeField] private List<DataBaseKeyValuePair<BaseWeapon, WeaponData>> serializedDictionary;
 
-        private DataBase<Type, WeaponData> weaponDataBase = new DataBase<Type, WeaponData>();
+        private DataBase<BaseWeapon, WeaponData> weaponDataBase = new DataBase<BaseWeapon, WeaponData>();
         private void Awake()
         {
-            foreach (DataBaseKeyValuePair<IWeapon, WeaponData> keyValuePair in serializedDictionary)
+            foreach (DataBaseKeyValuePair<BaseWeapon, WeaponData> keyValuePair in serializedDictionary)
             {
                 if (keyValuePair.Key == null)
                 {
@@ -23,11 +23,11 @@ namespace DataBases
                     Debug.LogWarning($"A Value is null, there for the key, Value pair can not be added to the database");
                     continue;
                 }
-                weaponDataBase.Register(keyValuePair.Key.GetType(), keyValuePair.Value);
+                weaponDataBase.Register(keyValuePair.Key, keyValuePair.Value);
             }
         }
-        public void Register(IWeapon keyType, WeaponData valueType) => weaponDataBase.Register(keyType.GetType(), valueType);
-        public WeaponData Resolve<TKey>() where TKey : Type => weaponDataBase.Resolve<TKey>();
+        public void Register(BaseWeapon keyType, WeaponData valueType) => weaponDataBase.Register(keyType, valueType);
+        public WeaponData Resolve<TKey>() where TKey : BaseWeapon => weaponDataBase.Resolve<TKey>();
     }
 }
 [System.Serializable]

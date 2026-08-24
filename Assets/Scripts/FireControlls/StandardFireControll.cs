@@ -48,6 +48,8 @@ public class StandardFireControll : FireControl
                     continue;
 
                 Character target = go.GetComponent<Character>();
+                if (target == null)
+                    continue;
                 bool isVallidTarget = TargetIsActive(hit.collider) && TargetIsNotTeamMate(target);
                 if (isVallidTarget)
                 {

@@ -16,12 +16,14 @@ public abstract class Effect : MonoBehaviour, IDeepCoppy<Effect>
     protected void InitionalizeEffect()
     {
         combatState = FindAnyObjectByType<Combat>();
-        combatState.OnStartTurn += ApplyEffect;
+        if(combatState != null)
+            combatState.OnStartTurn += ApplyEffect;
     }
 
     private void RemoveCompoment()
     {
-        combatState.OnStartTurn -= ApplyEffect;
+        if(combatState != null)
+            combatState.OnStartTurn -= ApplyEffect;
         Destroy(this);
     }
 }

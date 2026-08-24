@@ -7,7 +7,7 @@ public class Character : MonoBehaviour
 {
     [SerializeField] private BaseCharacterClass characterClass;
     [SerializeField] private CharacterTypeData characterTypeData;
-    private IWeapon weapon;
+    private BaseWeapon weapon;
     private TeamHandler teamHandler;
     private HealthSystem hp;
     private CharacterState characterState = CharacterState.Active;
@@ -31,7 +31,7 @@ public class Character : MonoBehaviour
             Debug.LogWarning($"No collider on {gameObject.name} adding a basic collider");
         }
 
-        weapon = GetComponent<IWeapon>();
+        weapon = GetComponent<BaseWeapon>();
         if (weapon == null)
         {
             Debug.LogWarning($"Character: {gameObject.name}, has no weapon, adding a fist");
@@ -160,18 +160,21 @@ public class Character : MonoBehaviour
         foreach (SpriteRenderer bodyPartRender in bodyParts)
             bodyPartRender.color = Color.darkRed;
         transform.parent.gameObject.SetActive(false);
-
+        
+        GameResolutionSystem gameResolutionSystem = FindAnyObjectByType<GameResolutionSystem>();
+        if(gameResolutionSystem != null)
+            gameResolutionSystem.RemoveTeamLid(gameObject, teamHandler.TeamID == TeamID.Player);
+        
         FireControl fireControl = GetComponent<FireControl>();
         Combat combatState = FindAnyObjectByType<Combat>();
+        if (combatState == null)
+            return;
         combatState.RemoveCharacter(this);
         combatState.OnStartTurn -= OnStartTurn;
         combatState.OnTick -= Tick;
         combatState.OnTurnEnd -= SetInActive;
         if(fireControl != null)
             combatState.OnStartTurn -= fireControl.ChooseTarget;
-        
-        GameResolutionSystem gameResolutionSystem = FindAnyObjectByType<GameResolutionSystem>();
-        gameResolutionSystem.RemoveTeamLid(gameObject, teamHandler.TeamID == TeamID.Player);
     }
 
     public void SetInActive()
@@ -215,10 +218,5 @@ public class Character : MonoBehaviour
 
     public bool IsTeamMate(TeamID teamId) => teamHandler.TeamID == teamId;
 
-    public bool CanDoAction()
-    {
-        Debug.LogWarning("Character can't do action");
-        //for testing
-        return true;
-    }
+    public bool CanDoAction() => characterState == CharacterState.Active && target != null;
 }

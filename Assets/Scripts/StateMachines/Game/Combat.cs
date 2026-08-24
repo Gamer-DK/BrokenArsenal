@@ -6,13 +6,12 @@ using UnityEngine;
 
 public class Combat : GameStateMachine
 {
-    public delegate void StartTurn();
-    public delegate void EndTurn();
+    public delegate void TurnEvent();
 
     public delegate void Tick();
 
-    public event StartTurn OnStartTurn;
-    public event EndTurn OnTurnEnd;
+    public event TurnEvent OnStartTurn;
+    public event TurnEvent OnTurnEnd;
     public event Tick OnTick;
 
     Dictionary<Character, ObjectResolver> characters = new Dictionary<Character, ObjectResolver>();
@@ -23,11 +22,8 @@ public class Combat : GameStateMachine
     private void Start()
     {
         OnTurnEnd?.Invoke();
-        // OnStartTurn += () => SwitchFireControllActiveState(false);
         OnStartTurn += () => StartCoroutine(TickUpdate());
-        //OnStartTurn += () => StartCoroutine(SoftLockCheck());
-        //OnTurnEnd += ResetCharacterPositions;
-        // OnTurnEnd += () => SwitchFireControllActiveState(true);
+        OnStartTurn += () => StartCoroutine(SoftLockCheck());
     }
     public void StartingTurn() => OnStartTurn?.Invoke();
     public void EndingTurn() => OnTurnEnd?.Invoke();
@@ -37,28 +33,15 @@ public class Combat : GameStateMachine
         if (!characters.ContainsKey(character))
             characters.Add(character, character.CharacterResolver);
     }
-
     public void RemoveCharacter(Character character)
     {
         if (characters.ContainsKey(character))
             characters.Remove(character);
     }
-    private void ResetCharacterPositions()
-    {
-        foreach (KeyValuePair<Character, ObjectResolver> character in characters)
-            character.Key.transform.localPosition = Vector3.zero;
-    }
-    private void SwitchFireControllActiveState(bool activeState)
-    {
-        throw new NotFiniteNumberException("SwitchFireControllActiveState");
-        foreach (KeyValuePair<Character, ObjectResolver> character in characters)
-            character.Value.Resolve<FireControlInteract>()?.gameObject.SetActive(activeState);
-    }
     IEnumerator SoftLockCheck()
     {
         do
         {
-            // print("soft lock check");
             bool charactersAreInSoftLock = true;
             foreach (KeyValuePair<Character, ObjectResolver> character in characters)
                 charactersAreInSoftLock = charactersAreInSoftLock && character.Key.CanDoAction();
@@ -78,21 +61,15 @@ public class Combat : GameStateMachine
 
         foreach (var character in characters)
         {
-            // Debug.Log(
-            //     $"{character.Key.name}: " +
-            //     $"stored resolver = {character.Value.GetHashCode()}, " +
-            //     $"current resolver = {character.Key.CharacterResolver.GetHashCode()}"
-            // );
             
             FireControl fireControl = character.Value.Resolve<FireControl>();
 
             if (fireControl == null)
             {
-                Debug.LogError($"No FireControl registered for {character.Key.name}");
+                Debug.LogWarning($"No FireControl registered for {character.Key.name}");
                 continue;
             }
 
-            // Debug.Log($"{character.Key.name}: {fireControl.GetType().Name}");
 
             if (fireControl is OpperTunicFireControll)
                 toChange.Add(character);
@@ -108,7 +85,6 @@ public class Combat : GameStateMachine
     IEnumerator TickUpdate()
     {
         do {
-            // print("Tick Update");
             if (!charactersTriedToGetTarget)
                 yield return null;
             OnTick?.Invoke();

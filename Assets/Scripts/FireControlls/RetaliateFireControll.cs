@@ -11,7 +11,25 @@ public class RetaliateFireControll : FireControl
         foreach (FireControl fireControll in fireControlls)
         {
             if (fireControll.TeamId == TeamId)
-                fireControll.gameObject.GetComponent<HealthSystem>().OnTakeDamage += HandleDamageTaken;
+            {
+                HealthSystem hp = fireControll.gameObject.GetComponent<HealthSystem>();
+                if(hp != null)
+                    hp.OnTakeDamage += HandleDamageTaken;
+            }
+        }
+    }
+
+    public void StopListeningToHealthSystem()
+    {
+        FireControl[] fireControlls = FindObjectsByType<FireControl>();
+        foreach (FireControl fireControll in fireControlls)
+        {
+            if (fireControll.TeamId == TeamId)
+            {
+                HealthSystem hp = fireControll.gameObject.GetComponent<HealthSystem>();
+                if(hp != null)
+                    hp.OnTakeDamage -= HandleDamageTaken;
+            }
         }
     }
 

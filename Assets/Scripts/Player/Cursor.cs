@@ -1,6 +1,4 @@
-using System;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 public class Cursor : MonoBehaviour
 {
@@ -19,6 +17,7 @@ public class Cursor : MonoBehaviour
     Sprite selectedCursorSprite;
     float timer = 0f;
     [SerializeField] private float selectTimer = 0.5f;
+    [SerializeField] private int spriteLayer = 10;
 
     private void Awake()
     {
@@ -27,6 +26,7 @@ public class Cursor : MonoBehaviour
         idleCursorSprite = Resources.Load<Sprite>("Sprites/CursorSprite");
         selectedCursorSprite = Resources.Load<Sprite>("Sprites/SelectCursorSprite");
         spriteRenderer.sprite = idleCursorSprite;
+        spriteRenderer.sortingOrder = spriteLayer;
     }
     public void MoveCursor(Vector2 direction)
     {
@@ -37,10 +37,10 @@ public class Cursor : MonoBehaviour
     }
     private void KeepPlayerInsideBounds()
     {
-        transform.localPosition = new Vector3(
+        transform.localPosition = new Vector2(
             Mathf.Clamp(transform.position.x, screenBounds.x * -1, screenBounds.x),
-            Mathf.Clamp(transform.position.y, screenBounds.y * -1, screenBounds.y),
-            -9);
+            Mathf.Clamp(transform.position.y, screenBounds.y * -1, screenBounds.y)
+            );
     }
 
     public void Grab()

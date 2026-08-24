@@ -916,6 +916,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1000011742669328, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 368184682}
+    - targetCorrespondingSourceObject: {fileID: 1000011742669328, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 368184686}
   m_SourcePrefab: {fileID: 100100000, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
 --- !u!4 &368184680 stripped
 Transform:
@@ -1008,6 +1011,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   characterClass: {fileID: 368184684}
   characterTypeData: {fileID: 11400000, guid: 221332232fe9e4fb0a6fe7bb1bfbfd9f, type: 2}
+--- !u!114 &368184686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368184681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd896a175116ce8248eaeb6da7a379e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fist
+  weaponInformation: {fileID: 11400000, guid: 835ab3156597b1b45b442b312d79ca6c, type: 2}
 --- !u!1 &396069780
 GameObject:
   m_ObjectHideFlags: 0
@@ -1698,7 +1714,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
-  weapon: {fileID: 0}
+  weaponInformation: {fileID: 11400000, guid: d74d7d74df40aa7f1969614a73741398, type: 2}
 --- !u!70 &825007355
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -2225,7 +2241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
-  weapon: {fileID: 0}
+  weaponInformation: {fileID: 11400000, guid: d74d7d74df40aa7f1969614a73741398, type: 2}
 --- !u!114 &1017641663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2633,7 +2649,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
-  weapon: {fileID: 0}
+  weaponInformation: {fileID: 11400000, guid: d74d7d74df40aa7f1969614a73741398, type: 2}
 --- !u!70 &1091383875
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -2925,7 +2941,7 @@ GameObject:
   - component: {fileID: 1259527892}
   - component: {fileID: 1259527891}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2947,7 +2963,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.098, y: -0.09}
+  m_AnchoredPosition: {x: 0.01, y: -0.03}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1259527891
@@ -2970,7 +2986,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: To Village
+  m_text: Vlee To Village
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2997,15 +3013,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -3375,7 +3391,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
-  weapon: {fileID: 0}
+  weaponInformation: {fileID: 11400000, guid: d74d7d74df40aa7f1969614a73741398, type: 2}
 --- !u!114 &1484824282 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7341388889199670916, guid: 522ad65bb726978ac820a7b058455116, type: 3}
@@ -3574,6 +3590,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cursor
   sensitivity: 5
   selectTimer: 0.1
+  spriteLayer: 10
 --- !u!212 &1584152281
 SpriteRenderer:
   serializedVersion: 2
@@ -3761,6 +3778,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1000011742669328, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1615024257}
+    - targetCorrespondingSourceObject: {fileID: 1000011742669328, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1615024258}
   m_SourcePrefab: {fileID: 100100000, guid: 315058484cf2044ce8dcb608b4678ff6, type: 3}
 --- !u!4 &1615024249 stripped
 Transform:
@@ -3848,6 +3868,19 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.8}
   m_Size: {x: 0.5, y: 1.8}
   m_Direction: 0
+--- !u!114 &1615024258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116645138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd896a175116ce8248eaeb6da7a379e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fist
+  weaponInformation: {fileID: 11400000, guid: 835ab3156597b1b45b442b312d79ca6c, type: 2}
 --- !u!1 &1635971547
 GameObject:
   m_ObjectHideFlags: 0
@@ -3880,9 +3913,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DataBases.WeaponDataBase
   serializedDictionary:
-  - key: {fileID: 1635971551}
+  - key: {fileID: 0}
     value: {fileID: 11400000, guid: d74d7d74df40aa7f1969614a73741398, type: 2}
-  - key: {fileID: 1635971550}
+  - key: {fileID: 0}
     value: {fileID: 11400000, guid: 835ab3156597b1b45b442b312d79ca6c, type: 2}
 --- !u!4 &1635971549
 Transform:
@@ -3911,7 +3944,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd896a175116ce8248eaeb6da7a379e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fist
-  weapon: {fileID: 0}
+  weaponInformation: {fileID: 0}
 --- !u!114 &1635971551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3924,7 +3957,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
-  weapon: {fileID: 0}
+  weaponInformation: {fileID: 0}
 --- !u!1 &1690974332 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1000013034572668, guid: 389c7e1a1dabb4e1e917001420b89c9a, type: 3}
@@ -4405,7 +4438,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
-  weapon: {fileID: 0}
+  weaponInformation: {fileID: 11400000, guid: d74d7d74df40aa7f1969614a73741398, type: 2}
 --- !u!1 &1849916784
 GameObject:
   m_ObjectHideFlags: 0
@@ -4537,7 +4570,7 @@ GameObject:
   - component: {fileID: 1993894695}
   - component: {fileID: 1993894694}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4559,7 +4592,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.098, y: -0.09}
+  m_AnchoredPosition: {x: -0.02, y: 0}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1993894694
@@ -4609,15 +4642,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -5131,7 +5164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a7f3f042c04499b317b51c65be73bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
-  weapon: {fileID: 0}
+  weaponInformation: {fileID: 11400000, guid: d74d7d74df40aa7f1969614a73741398, type: 2}
 --- !u!114 &6609200640882213028
 MonoBehaviour:
   m_ObjectHideFlags: 0

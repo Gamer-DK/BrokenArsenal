@@ -29,7 +29,7 @@ public class InputManager : MonoBehaviour
     }
     private void UpdateInputSystem()
     {
-        if(Gamepad.current != null || Gamepad.all.Count > 0)//Forgot how to check if keyboard or gamepad is found
+        if(Gamepad.current != null && Gamepad.all.Count > 0)//Forgot how to check if keyboard or gamepad is found
             AddNewInputComponent(typeof(ControllerInput));
         else if(Keyboard.current != null)
             AddNewInputComponent(typeof(KeyboardInput));

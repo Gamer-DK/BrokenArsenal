@@ -1,15 +1,12 @@
 using UnityEngine;
+//Bedoeling is dat dit script alle scripten zou aansturen.
 public class MasterController : MonoBehaviour
 {
-    private ObjectResolver objectResolver;
+    private ObjectResolver objectResolver = new ObjectResolver();
     private GameObject game;
     private void Start()
     {
-        objectResolver = new();
         DeclearScreenInfo();
-        InstantiateLoadScreen();
-        InstantiateGame();
-        StopLoadScreen();
     }
     private void DeclearScreenInfo()
     {
@@ -21,20 +18,4 @@ public class MasterController : MonoBehaviour
         };
         objectResolver.Register(screenInfo);
     }
-    private void InstantiateLoadScreen()
-    {
-        GameObject screenObject = new GameObject("LoadScreen");
-        screenObject.transform.localPosition = new Vector3(0, 0, -9);
-        objectResolver.Register(screenObject.AddComponent<LoadScreen>());
-    }
-    private void InstantiateGame()
-    {
-        game = new GameObject("Game");
-        game.AddComponent<GameMenue>().Initionalize(objectResolver);
-    }
-    private void StopLoadScreen()
-    {
-        
-    }
-
 }

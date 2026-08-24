@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-public class Rune : MonoBehaviour, IDeepCoppy<Rune>, IAmCard
+public class Rune : MonoBehaviour, IDeepCoppy<Rune>
 {
     [SerializeField] Sprite rune;
     [SerializeField] Color color;

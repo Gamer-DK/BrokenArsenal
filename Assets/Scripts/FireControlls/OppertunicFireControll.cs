@@ -7,7 +7,7 @@ public class OpperTunicFireControll : FireControl
     public float DamageAmplifier => damageAmplifier;
     public float SpeedAmplifier => speedAmplifier;
 
-    private IWeapon ownWeapon;
+    private BaseWeapon ownWeapon;
 
     public override void CoppyDataFrom(FireControl source)
     {
@@ -17,7 +17,7 @@ public class OpperTunicFireControll : FireControl
         maxViewDistance = sourceData.maxViewDistance;
         speedAmplifier = sourceData.speedAmplifier;
 
-        ownWeapon = transform.parent.GetComponentInChildren<IWeapon>();
+        ownWeapon = transform.parent.GetComponentInChildren<BaseWeapon>();
     }
     /// <summary>
     /// Chose the first enemy he sees that can't fight back or takes more damage
@@ -38,10 +38,12 @@ public class OpperTunicFireControll : FireControl
             if (go == gameObject)
                 continue;
             Character target =  go.GetComponent<Character>();
-            if (!TargetIsNotTeamMate(target)) 
+            if (target == null || !TargetIsNotTeamMate(target)) 
                 continue;
 
             HealthSystem targetHP = go.GetComponent<HealthSystem>();
+            if (targetHP == null)
+                continue;
             if (!TargetIsActive(hit.collider) || TargetIsOneHit(targetHP, ownWeapon) /*|| TargetTakesFullDamage(targetHP)*/)
             {
                 this.target = target;
@@ -53,5 +55,5 @@ public class OpperTunicFireControll : FireControl
     }
 
    // private bool TargetTakesFullDamage(HealthSystem targetHP) => targetHP.Resistance < resistanceThreshold;
-    private bool TargetIsOneHit(HealthSystem targetHP, IWeapon weapon) => targetHP.Health < (weapon?.Damage ?? 0);
+    private bool TargetIsOneHit(HealthSystem targetHP, BaseWeapon weapon) => targetHP.Health < (weapon?.Damage ?? 0);
 }

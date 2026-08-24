@@ -21,7 +21,6 @@ public class SelectFireControlInteract : MonoBehaviour
     private void ReplaceFireControl(Type newFireControl)
     {
         currentFireControl = character.gameObject.GetComponent<FireControl>();
-
         if (currentFireControl == null)
             Debug.LogWarning($"No existing FireControl found on {character.name}, adding new one.");
         else
@@ -30,10 +29,13 @@ public class SelectFireControlInteract : MonoBehaviour
             character.CharacterResolver.Unregister<FireControl>();
             Destroy(currentFireControl);
         }
+
         currentFireControl = character.gameObject.AddComponent(newFireControl) as FireControl;
 
+
         character.CharacterResolver.Register(currentFireControl);
-        if (currentFireControl != null) 
+        if (currentFireControl != null)
             combatSystem.OnStartTurn += currentFireControl.ChooseTarget;
+        
     }
 }

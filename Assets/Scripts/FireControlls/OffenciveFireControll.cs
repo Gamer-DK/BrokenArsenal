@@ -34,6 +34,8 @@ public class OffenciveFireControll : FireControl //Probalby Refactor this Script
                 continue;
                 
             Character target = go.GetComponent<Character>();
+            if (target == null)
+                continue;
             bool isVallidTarget = TargetIsActive(hit.collider) && TargetIsNotTeamMate(target);
             if (isVallidTarget)
             {
