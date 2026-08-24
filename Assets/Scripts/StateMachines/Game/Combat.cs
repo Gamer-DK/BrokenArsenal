@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public class Combat : GameStateMachine
+public class Combat : MonoBehaviour
 {
     public delegate void TurnEvent();
 

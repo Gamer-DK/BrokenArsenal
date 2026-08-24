@@ -1126,7 +1126,6 @@ GameObject:
   - component: {fileID: 435098967}
   - component: {fileID: 435098969}
   - component: {fileID: 435098970}
-  - component: {fileID: 435098971}
   m_Layer: 0
   m_Name: PlayerController
   m_TagString: Untagged
@@ -1173,18 +1172,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eec3cf642b7316362b1653ddd821441c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManager
---- !u!114 &435098971
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 435098965}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1435965e812c4358986ebd4ae5963e5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameMenue
 --- !u!1 &450562963
 GameObject:
   m_ObjectHideFlags: 0
@@ -1821,7 +1808,7 @@ Transform:
   m_GameObject: {fileID: 875570818}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.67205, y: -2.7381, z: 0}
+  m_LocalPosition: {x: 5.14, y: -2.7381, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1856,7 +1843,7 @@ Transform:
   m_GameObject: {fileID: 927033478}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.27, y: 0.99928, z: 0}
+  m_LocalPosition: {x: 1.31, y: 0.99928, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1952,7 +1939,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
       propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ApplyNewFireControll
+      value: ApplyFireControll
       objectReference: {fileID: 0}
     - target: {fileID: 825541639780227018, guid: 522ad65bb726978ac820a7b058455116, type: 3}
       propertyPath: onDeselect.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -1988,7 +1975,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
       propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ApplyNewFireControll
+      value: ApplyFireControll
       objectReference: {fileID: 0}
     - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
       propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -1997,6 +1984,10 @@ PrefabInstance:
     - target: {fileID: 6338631947518216178, guid: 522ad65bb726978ac820a7b058455116, type: 3}
       propertyPath: onSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928901418608943553, guid: 522ad65bb726978ac820a7b058455116, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3490742509537230834, guid: 522ad65bb726978ac820a7b058455116, type: 3}
